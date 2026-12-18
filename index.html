@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101927">
+  <title>니 인생 — 내 꿈의 대학 찾기</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="univ-info.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="site-header wrap">
+    <a class="brand" href="index.html" aria-label="니 인생 홈"><span class="brand-icon">N<span>↑</span></span><span>니 인생<small>YOUR NEXT STAGE</small></span></a>
+    <span class="status"><i></i> 2026 ADMISSIONS DATA</span>
+  </header>
+  <main class="wrap">
+    <div class="hero"><div class="eyebrow">NEW QUEST UNLOCKED</div><h1>다음 스테이지는,<br><span>네가 고르는 거야.</span></h1><p>내 성적에 관심과 취향을 더해, 내 꿈의 대학 찾기.</p><div class="hero-deco" aria-hidden="true"><span>✦</span><b>LEVEL<br>UP<span>↗</span></b><small>YOUR FUTURE IS LOADING...</small></div></div>
+    <nav class="tabs" role="tablist" aria-label="주요 화면">
+      <button id="tab-recommend" role="tab" aria-selected="true" aria-controls="panel-recommend" data-tab="recommend">🎯 추천받기</button>
+      <button id="tab-explore" role="tab" aria-selected="false" aria-controls="panel-explore" data-tab="explore" tabindex="-1">🏫 대학 둘러보기</button>
+      <button id="tab-favorites" role="tab" aria-selected="false" aria-controls="panel-favorites" data-tab="favorites" tabindex="-1">⭐ 관심 대학 <span id="fav-count">0</span></button>
+    </nav>
+    <section id="panel-recommend" role="tabpanel" aria-labelledby="tab-recommend">
+      <div class="section-heading"><div><div class="eyebrow">01 / BUILD YOUR PROFILE</div><h2>어떤 미래를 꿈꾸고 있어?</h2></div><span class="muted tiny">입력한 내용은 이 기기에 자동 저장돼요</span></div>
+      <form id="profile" class="panel profile">
+        <div class="form-grid">
+          <label><span>내신 평균 등급 <span class="required">*</span></span><input id="grade" name="grade" type="number" min="1" max="9" step="0.01" required placeholder="예: 3.5"><small id="grade-help">1.0 ~ 9.0 사이로 입력해 주세요</small></label>
+          <label>등급제<select id="system" name="system"><option value="9">9등급제</option><option value="5">5등급제</option></select></label>
+          <label>설립 유형<select id="ownership" name="ownership"><option value="all">전체</option><option value="public">국립·공립</option><option value="private">사립</option></select></label>
+        </div>
+        <fieldset><legend>희망 지역 <span>여러 개 선택 가능 · 미선택 시 전국</span></legend><div id="region-chips" class="chips"></div></fieldset>
+        <fieldset><legend>관심 분야 <span>좋아하는 것을 골라 봐</span></legend><div id="field-chips" class="chips fields"></div></fieldset>
+        <fieldset><legend>좋아하는 과목</legend><div id="subject-chips" class="chips"></div></fieldset>
+        <div class="form-grid two"><label>경험 · 활동<input id="experience" name="experience" placeholder="예: 코딩 동아리, 봉사, 영상 편집" maxlength="300"></label><label>학과 낱말 검색<input id="keyword" name="keyword" placeholder="예: 컴퓨터, 간호, 경영" maxlength="100"></label></div>
+        <div class="form-bottom"><p class="muted tiny">✦ 성적도 취향도, 너에게 맞는 곳을 찾는 힌트.</p><button class="primary" type="submit">내 대학 퀘스트 시작하기 <span>↗</span></button></div>
+      </form>
+      <div class="results-heading"><div><div class="eyebrow">02 / FIND YOUR NEXT STAGE</div><h2>너의 가능성을 탐색해 봐</h2></div><label class="sort-label">정렬<select id="rec-sort"><option value="fit">어울림 높은 순</option><option value="distance">내 등급과 가까운 순</option><option value="competition">경쟁률 낮은 순</option><option value="seats">모집인원 많은 순</option></select></label></div>
+      <p class="notice">⚠️ 합격 가능/불가능이 아니라 2026학년도 70% 컷과 비교한 참고치예요. 환산등급은 대학마다 계산 방식이 달라요.</p>
+      <div id="conversion-note" class="notice mint" hidden></div>
+      <div id="university-filter" class="filter-banner" hidden></div>
+      <details class="rules"><summary>추천은 어떻게 계산하나요? <span>+</span></summary><div><p>내 등급 − 70% 컷이 −0.5 이하이면 안정, −0.5 초과 ~ +0.5 이하이면 적정, +0.5 초과 ~ +1.0 이하이면 도전이에요. +1.0을 넘으면 결과에서 제외해요. 경계가 겹치는 −0.5는 안정으로 분류해요.</p><p>학과 이름에 관련 낱말이 있으면 관심 분야 +3, 좋아하는 과목 +2, 경험·활동 +1.5점이에요. 각 항목에서 맞는 낱말마다 더하고, 합계는 6.5점까지만 반영해 어울림 %로 바꿔요. 선택이나 활동 입력이 있으면 0%인 학과는 제외해요. 관심 입력이 없으면 어울림 0%로 성적만 비교해요.</p><p>5등급 누적 비율 10·34·66·90·100%, 9등급 누적 비율 4·11·23·40·60·77·89·96·100%에서 각 등급의 가운데 백분위를 이어 선형 환산해요. 5등급제 입력은 1~5만 가능해요. 대학별 실제 환산이나 합격 예측을 대신하지 않아요.</p><p>입결은 전형·학과별 수치, 둘러보기 경쟁률은 대학 전체 신입생 수치예요. 0·빈 값은 정보 없음으로 표시해요. 전형별 지원 자격과 수능 최저는 모집요강에서 꼭 확인해 주세요.</p></div></details>
+      <div id="top-majors"></div><div id="recommend-results" aria-live="polite"></div>
+    </section>
+    <section id="panel-explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+      <div class="section-heading"><div><div class="eyebrow">EXPLORE THE MAP</div><h2>궁금한 대학, 한눈에.</h2></div><span class="muted tiny">입결 자료에 있는 183개 대학·캠퍼스</span></div>
+      <div class="panel explore-controls"><div class="form-grid"><label>대학 이름 검색<input id="univ-search" placeholder="대학 이름을 입력해 주세요"></label><label>설립 유형<select id="univ-ownership"><option value="all">국립+사립</option><option value="public">국립·공립</option><option value="private">사립</option></select></label><label>정렬<select id="univ-sort"><option value="competition">경쟁률 높은 순</option><option value="employment">취업률 높은 순</option><option value="tuition">등록금 낮은 순</option><option value="scholarship">장학금 많은 순</option><option value="dorm">기숙사 높은 순</option><option value="name">이름 순</option></select></label></div><fieldset><legend>지역 <span>미선택 시 전국</span></legend><div id="explore-regions" class="chips"></div></fieldset><label class="check"><input type="checkbox" id="only-starred"> ⭐ 관심 대학만</label></div>
+      <div class="explore-meta"><h3 id="univ-count"></h3><span>✅ 대학알리미 공시 실제 값 · 경쟁률은 대학 전체 신입생 기준</span></div><div id="university-grid" class="university-grid" aria-live="polite"></div>
+    </section>
+    <section id="panel-favorites" role="tabpanel" aria-labelledby="tab-favorites" hidden>
+      <div class="section-heading"><div><div class="eyebrow">YOUR SAVE POINT</div><h2>마음이 가는 곳을 모아 봐.</h2></div><span class="muted tiny">이 브라우저에 저장돼요</span></div>
+      <div class="panel"><div class="saved-heading"><h3>⭐ 관심 학과</h3><span class="muted">최대 3곳을 골라 비교해 보세요</span></div><div id="favorites-list"></div></div>
+      <div id="comparison"></div><div class="panel saved-universities"><h3>🏫 관심 대학</h3><div id="saved-universities" class="chips"></div></div>
+    </section>
+    <div id="toast" role="status" hidden></div>
+  </main>
+  <footer class="wrap"><div class="footer-brand">니 인생 <span>다음 스테이지를 응원해.</span></div><p>입결 = 대입정보포털 어디가 2026학년도 학생부교과 결과 · 대학 정보 = 대학알리미 대학주요정보</p><p>취업률은 2025년, 기타 대학 지표는 2026년 자료 기준 · 등록금·장학금은 연간 만원 단위 · 제공 파일 기준으로 표시합니다.</p><p class="reference-note">⚠️ 추천과 비교는 합격 가능/불가능을 판단하는 자료가 아닌 참고치예요. 대학마다 환산등급 계산 방식이 다르며, 전형별 지원 자격·수능 최저는 모집요강에서 확인해 주세요.</p></footer>
+</body>
+</html>
